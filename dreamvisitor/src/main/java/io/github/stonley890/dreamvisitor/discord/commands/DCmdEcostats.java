@@ -31,7 +31,7 @@ public class DCmdEcostats implements DiscordCommand {
 
         embed.setTitle("Stats").setAuthor(null, event.getUser().getAvatarUrl())
                 .setDescription("Here are your stats as of " + Bot.createTimestamp(LocalDateTime.now(), TimeFormat.DATE_TIME_SHORT) + ", " + event.getUser().getAsMention() + ".")
-                .addField("Balance", Economy.getCurrencySymbol() + consumer.getBalance(), true)
+                .addField("Balance", Economy.getCurrencySymbol() + Economy.formatDouble(consumer.getBalance()), true)
                 .addField("Daily Streak", gameData.getDailyStreak() + " days", true);
 
         String workMinutes = String.valueOf(gameData.timeUntilNextWork().toMinutes()).replaceFirst("-", "");

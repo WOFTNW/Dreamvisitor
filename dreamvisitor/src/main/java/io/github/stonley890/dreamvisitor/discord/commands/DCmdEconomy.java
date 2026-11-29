@@ -418,13 +418,13 @@ public class DCmdEconomy extends ListenerAdapter implements DiscordCommand {
 
                             EmbedBuilder embed = new EmbedBuilder();
                             embed.setAuthor(user.getName(), null, user.getAvatarUrl());
-                            embed.setDescription("Changed " + user.getAsMention() + "'s balance from " + Economy.getCurrencySymbol() + balance + " to " + Economy.getCurrencySymbol() + newBalance);
+                            embed.setDescription("Changed " + user.getAsMention() + "'s balance from " + Economy.getCurrencySymbol() + Economy.formatDouble(balance) + " to " + Economy.getCurrencySymbol() + Economy.formatDouble(newBalance));
 
                             event.replyEmbeds(embed.build()).queue();
                         } catch (NullPointerException e) {
                             EmbedBuilder embed = new EmbedBuilder();
                             embed.setAuthor(user.getName(), null, user.getAvatarUrl());
-                            embed.setDescription(user.getAsMention() + "'s current balance is " + Economy.getCurrencySymbol() + balance);
+                            embed.setDescription(user.getAsMention() + "'s current balance is " + Economy.getCurrencySymbol() + Economy.formatDouble(balance));
 
                             event.replyEmbeds(embed.build()).queue();
                         }

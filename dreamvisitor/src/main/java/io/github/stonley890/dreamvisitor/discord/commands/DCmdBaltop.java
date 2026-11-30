@@ -105,11 +105,11 @@ public class DCmdBaltop implements DiscordCommand {
                 balanceList.append("\nYour current rank is ").append(senderIndex + 1);
                 if (finalAboveSender != null) {
                     Optional<Member> member = members.stream().filter(thisMember -> thisMember.getIdLong() == finalAboveSender.getId()).findFirst();
-                    member.ifPresent(value -> balanceList.append(", behind ").append(value.getAsMention()).append(" (").append(currencySymbol).append(finalAboveSender.getBalance()).append(")"));
+                    member.ifPresent(value -> balanceList.append(", behind ").append(value.getAsMention()).append(" (").append(currencySymbol).append(Economy.formatDouble(finalAboveSender.getBalance())).append(")"));
                 }
                 if (finalBelowSender != null) {
                     Optional<Member> member = members.stream().filter(thisMember -> thisMember.getIdLong() == finalBelowSender.getId()).findFirst();
-                    member.ifPresent(value -> balanceList.append(", ahead of ").append(value.getAsMention()).append(" (").append(currencySymbol).append(finalBelowSender.getBalance()).append(")"));
+                    member.ifPresent(value -> balanceList.append(", ahead of ").append(value.getAsMention()).append(" (").append(currencySymbol).append(Economy.formatDouble(finalBelowSender.getBalance())).append(")"));
                 }
                 balanceList.append(".");
             }

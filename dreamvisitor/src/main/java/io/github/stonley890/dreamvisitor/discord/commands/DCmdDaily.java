@@ -43,7 +43,7 @@ public class DCmdDaily implements DiscordCommand {
         Economy.saveConsumer(consumer);
 
         embedBuilder.setDescription("You earned " + Economy.getCurrencySymbol() + reward + " today.\nCome back tomorrow for your next reward.")
-                .setFooter("Your new balance is " + consumer.getBalance() + "\nThis brings your streak to " + gameData.getDailyStreak() + " day(s).")
+                .setFooter("Your new balance is " + Economy.formatDouble(consumer.getBalance()) + "\nThis brings your streak to " + gameData.getDailyStreak() + " day(s).")
                 .setColor(Color.GREEN);
         event.replyEmbeds(embedBuilder.build()).queue();
     }

@@ -29,7 +29,7 @@ public class DCmdBalance implements DiscordCommand {
             Economy.Consumer consumer = Economy.getConsumer(targetUser.getIdLong());
             double balance;
             balance = consumer.getBalance();
-            message = targetUser.getAsMention() + " has " + Dreamvisitor.getPlugin().getConfig().getString("currencyIcon") + balance + ".";
+            message = targetUser.getAsMention() + " has " + Dreamvisitor.getPlugin().getConfig().getString("currencyIcon") + Economy.formatDouble(balance) + ".";
         } else {
             Economy.Consumer consumer = Economy.getConsumer(event.getUser().getIdLong());
             double balance;

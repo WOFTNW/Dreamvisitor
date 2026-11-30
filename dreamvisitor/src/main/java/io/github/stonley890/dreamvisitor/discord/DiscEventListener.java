@@ -648,7 +648,7 @@ Let's see if you remember this one.
                     return;
                 } catch (Economy.Consumer.InsufficientFundsException e) {
                     EmbedBuilder embed = new EmbedBuilder();
-                    embed.setDescription("You do not have sufficient funds to purchase " + item.getName() + ".\nYour balance: " + consumer.getBalance() + "\nItem cost: " + item.getTruePrice());
+                    embed.setDescription("You do not have sufficient funds to purchase " + item.getName() + ".\nYour balance: " + Economy.formatDouble(consumer.getBalance()) + "\nItem cost: " + item.getTruePrice());
                     embed.setColor(Color.RED);
                     event.replyEmbeds(embed.build()).setEphemeral(true).queue();
                     return;
@@ -663,7 +663,7 @@ Let's see if you remember this one.
                 EmbedBuilder embed = new EmbedBuilder();
                 embed.setTitle("Purchase successful!");
                 embed.setDescription("Purchased " + item.getName() + " for " + item.getTruePrice() + ".");
-                embed.setFooter("You now have " + consumer.getQuantityOfItem(itemId) + " of this item.\nYour new balance is " + consumer.getBalance());
+                embed.setFooter("You now have " + consumer.getQuantityOfItem(itemId) + " of this item.\nYour new balance is " + Economy.formatDouble(consumer.getBalance()));
                 embed.setColor(Color.GREEN);
 
                 event.editMessageEmbeds(embed.build()).queue();
